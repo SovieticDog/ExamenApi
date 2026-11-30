@@ -15,7 +15,9 @@ class AuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        if (!$token = auth('api')->attempt($credentials)) {
+        $token = auth('api')->attempt($credentials);
+
+        if ($token === false) {
             throw ValidationException::withMessages([
                 'email' => ['Credenciales inválidas.'],
             ]);

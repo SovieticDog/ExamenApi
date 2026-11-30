@@ -25,7 +25,7 @@ class RoleController extends Controller
         $role = $this->service->crear($request->validated());
 
         return response()->json([
-            'message' => 'Role creado correctamente.',
+            'message' => 'Rol creado correctamente.',
             'data' => $role,
         ], 201);
     }
@@ -33,7 +33,7 @@ class RoleController extends Controller
     public function show(int $id): JsonResponse
     {
         return response()->json([
-            'message' => 'Role obtenido correctamente.',
+            'message' => 'Rol obtenido correctamente.',
             'data' => $this->service->obtener($id),
         ]);
     }
@@ -41,17 +41,18 @@ class RoleController extends Controller
     public function update(RoleRequest $request, int $id): JsonResponse
     {
         return response()->json([
-            'message' => 'Role actualizado correctamente.',
+            'message' => 'Rol actualizado correctamente.',
             'data' => $this->service->actualizar($id, $request->validated()),
         ]);
     }
 
     public function destroy(int $id): JsonResponse
     {
-        $this->service->eliminar($id);
+        $eliminados = $this->service->eliminar($id);
+        abort_if($eliminados === 0, 404);
 
         return response()->json([
-            'message' => 'Role eliminado correctamente.',
+            'message' => 'Rol eliminado correctamente.',
         ]);
     }
 } 

@@ -2,87 +2,79 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\UsuarioService;
 use App\Http\Requests\UsuarioRequest;
+use App\Services\UsuarioService;
+use Illuminate\Http\JsonResponse;
 
 class UsuarioController extends Controller
 {
     public function __construct(
-        private UsuarioService $usuarioService
-    ) {
+        private UsuarioService $service
+    ) {}
+
+    public function index(): JsonResponse
+    {
+        return response()->json([
+            'message' => 'Usuarios obtenidos correctamente.',
+            'data' => $this->service->getAll(),
+        ]);
     }
 
-    public function index()
+    public function store(UsuarioRequest $request): JsonResponse
     {
-        $registros = $this->usuarioService->getAll();
+        $usuario = $this->service->create($request->validated());
 
         return response()->json([
-            'message' => 'Se listaron los usuarios correctamente',
-            'data' => $registros
-        ], 200);
-    }
-
-    public function store(UsuarioRequest $request)
-    {
-        $registro = $this->usuarioService->create(
-            $request->validated()
-        );
-
-        return response()->json([
-            'message' => 'El usuario se creó correctamente',
-            'datosRegistrados' => $registro
+            'message' => 'Usuario creado correctamente.',
+            'data' => $usuario,
         ], 201);
     }
 
-    public function show(string $id)
+    public function show(int $id): JsonResponse
     {
-        $registro = $this->usuarioService->getById($id);
+        $usuario = $this->service->getById($id);
+        abort_if($usuario === null, 404);
 
         return response()->json([
-            'message' => 'Se listó el usuario correctamente',
-            'data' => $registro
-        ], 200);
+            'message' => 'Usuario obtenido correctamente.',
+            'data' => $usuario,
+        ]);
     }
 
-    public function update(UsuarioRequest $request, string $id)
+    public function update(UsuarioRequest $request, int $id): JsonResponse
     {
-        $registroActualizado = $this->usuarioService->update(
-            $id,
-            $request->validated()
-        );
+        $usuario = $this->service->update($id, $request->validated());
+        abort_if($usuario === null, 404);
 
         return response()->json([
-            'message' => 'El usuario se actualizó correctamente',
-            'data' => $registroActualizado
-        ], 200);
+            'message' => 'Usuario actualizado correctamente.',
+            'data' => $usuario,
+        ]);
     }
 
-    public function destroy(string $id)
+    public function destroy(int $id): JsonResponse
     {
-        $this->usuarioService->delete($id);
+        $eliminado = $this->service->delete($id);
+        abort_if($eliminado === null, 404);
 
         return response()->json([
-            'message' => 'El usuario se eliminó correctamente'
-        ], 200);
+            'message' => 'Usuario eliminado correctamente.',
+        ]);
     }
 
-    public function findByName(string $name)
+    public function findByName(string $name): JsonResponse
     {
-        $registros = $this->usuarioService->findByName($name);
-
         return response()->json([
-            'message' => 'Se listaron los usuarios por nombre',
-            'data' => $registros
-        ], 200);
+            'message' => 'Usuarios encontrados por nombre.',
+            'data' => $this->service->findByName($name),
+        ]);
     }
 
-    public function findByEmail(string $email)
+    public function findByEmail(string $email): JsonResponse
     {
-        $registros = $this->usuarioService->findByEmail($email);
-
         return response()->json([
-            'message' => 'Se listaron los usuarios por correo',
-            'data' => $registros
-        ], 200);
+            'message' => 'Usuarios encontrados por correo.',
+            'data' => $this->service->findByEmail($email),
+        ]);
     }
 }
