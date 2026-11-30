@@ -5,54 +5,44 @@ namespace App\Http\Request;
 use Illuminate\Foundation\Http\FormRequest;
 
 class EventosRequest extends FormRequest
-
 {
-    public function authorize():bool
+    public function authorize(): bool
     {
         return true;
     }
 
     public function rules(): array
     {
-
         return [
-            'user_id'=>'required|exists:Usuario|user_id',
-            'titulo'=>'required'|'varchar'|'max:150',
-            'descripcion'=>'required'|'text',
-            'fecha'=>'required'|'carbon',
-            'lugar'=>'required'|'varchar'|'max:150',
-            'cupo'=>'required'|'integer'|'max:50',
-            'estado'=>'required'|'boolean',
+            'user_id' => 'required|integer|exists:usuarios,id',
+            'titulo' => 'required|string|max:150',
+            'descripcion' => 'required|string',
+            'fecha_inicio' => 'required|date',
+            'fecha_fin' => 'required|date|after:fecha_inicio',
+            'lugar' => 'required|string|max:150',
+            'cupo' => 'required|integer|min:1',
+            'estado' => 'required|boolean',
         ];
     }
 
     public function messages(): array
     {
-        return[
-            'user_id.required'=>'El id del usuario es obligatorio',
-            'user_id.exists'=>'El id del usuario debe ser un numero entero',
-            'user_id.user_id'=>'Ese usuario no existe en el sistema',
-
-            'titulo'=>
-             'El titulo es obligatorio',
-            'titulo'=> 'Caracteres invalidos',
-            'titulo'=> 'Alcanzaste el numero maximo de caracteres',
-            'titulo'=> 'El campo no puede estar vacio',
-
-            'descripcion'=> 'La descripcion del evento es obligatoria',
-            'descripcion'=> 'Caracteres invalidos',
-            'descripcion'=> 'El campo no puede estar vacio',
-
-            'fecha'=> 'la fecha del evento es obligatoria',
-
-            'lugar'=> 'El lugar del evento es obligatorio',
-            'lugar'=> 'Caracteres invalidos',
-            'lugar'=> 'Alcanzaste el numero maximo de caracteres',
-            'lugar'=> 'El campo no puede estar vacio',
-
-
+        return [
+            'user_id.required' => 'El id del usuario es obligatorio.',
+            'user_id.exists' => 'El usuario no existe en el sistema.',
+            'titulo.required' => 'El título es obligatorio.',
+            'titulo.max' => 'El título no puede superar los 150 caracteres.',
+            'descripcion.required' => 'La descripción del evento es obligatoria.',
+            'fecha_inicio.required' => 'La fecha de inicio es obligatoria.',
+            'fecha_fin.required' => 'La fecha de finalización es obligatoria.',
+            'fecha_fin.after' => 'La fecha de finalización debe ser posterior a la fecha de inicio.',
+            'lugar.required' => 'El lugar del evento es obligatorio.',
+            'lugar.max' => 'El lugar no puede superar los 150 caracteres.',
+            'cupo.required' => 'El cupo es obligatorio.',
+            'cupo.integer' => 'El cupo debe ser un número entero.',
+            'cupo.min' => 'El cupo debe ser como mínimo 1.',
+            'estado.required' => 'El estado es obligatorio.',
+            'estado.boolean' => 'El estado debe ser verdadero o falso.',
         ];
     }
-
-
 }

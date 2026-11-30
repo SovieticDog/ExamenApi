@@ -2,42 +2,50 @@
 
 namespace App\Repositories;
 
+use App\Interfaces\EventosInterface;
 use App\Models\Eventos;
 
 class EventosRepository extends BaseRepository implements EventosInterface
 {
-    public function __contruct(Eventos $eventos)
+    public function __construct(Eventos $eventos)
     {
-        perent::__construct($eventos);
+        parent::__construct($eventos);
     }
 
-    public function findByTitulo(varchar $titulo)
+    public function findByUsuario(int $user_id)
     {
-        return $this->model->where('titulo', "LIKE", "%" . $titulo . "%")->get();
+        return $this->model->where('user_id', $user_id)->get();
     }
 
-    public function findByDescripcion(text $descripcion)
+    public function findByTitulo(string $titulo)
     {
-        return $this->model->where('descripcion', $descripcion)->get();
+        return $this->model->where('titulo', 'LIKE', "%{$titulo}%")->get();
     }
 
-    public function findByFecha(carbon $fecha_inicio, carbon $fecha_fin)
+    public function findByDescripcion(string $descripcion)
     {
-        return $this->model->whereBetween('Fecha_inicio', $fecha_inicio, [$fecha_inicio, $fecha_fin])->get();
+        return $this->model->where('descripcion', 'LIKE', "%{$descripcion}%")->get();
     }
 
-    public function findByLugar(varchar $lugar)
+    public function findByFecha(string $fecha_inicio, string $fecha_fin)
     {
-        return $this->model->where('Lugar', $lugar)->get();
+        return $this->model
+            ->whereBetween('fecha_inicio', [$fecha_inicio, $fecha_fin])
+            ->get();
     }
 
-    public function findByCupo(integer $cupo)
+    public function findByLugar(string $lugar)
     {
-        return $this->model->where('cupo', $cupo)-get();
+        return $this->model->where('lugar', 'LIKE', "%{$lugar}%")->get();
     }
 
-    public function findByEstado(boolean $estado)
+    public function findByCupo(int $cupo)
     {
-        return $this->model->where('estado', $estado)-get();
+        return $this->model->where('cupo', $cupo)->get();
+    }
+
+    public function findByEstado(bool $estado)
+    {
+        return $this->model->where('estado', $estado)->get();
     }
 }

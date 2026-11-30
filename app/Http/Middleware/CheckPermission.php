@@ -8,14 +8,14 @@ use Symfony\Component\HttpFoundation\Response;
 
 class CheckPermission
 {
-    public function handle(Request $request, Closure $next, string $permission): Reponse
+    public function handle(Request $request, Closure $next, string $permission): Response
     {
         $user = $request->user();
 
-        if(! $user || ! $user->hasPermission($permission)) {
+        if (!$user || !$user->hasPermission($permission)) {
             return response()->json([
-                'message' => 'No tienes permisos para realizar está acción :(',
-           ], 403);
+                'message' => 'No tienes permisos para realizar esta acción.',
+            ], 403);
         }
 
         return $next($request);

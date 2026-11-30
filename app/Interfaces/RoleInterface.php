@@ -2,7 +2,7 @@
 
 namespace App\Interfaces;
 
-interface RoleInterface extends Baseinterface
+interface RoleInterface extends BaseInterface
 {
     public function getAll();
     public function getById(int $id);

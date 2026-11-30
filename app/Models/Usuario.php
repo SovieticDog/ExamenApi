@@ -2,49 +2,40 @@
 
 namespace App\Models;
 
-use Database\Factories\UsuarioFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Foundation\Auth\Usuario as Authenticatable;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
 
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
-
-
-class User extends Authenticatable implements JWTSubject
+class Usuario extends Authenticatable implements JWTSubject
 {
-    use HasFactory, SoftDeletes;
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable, SoftDeletes;
+
+    protected $table = 'usuarios';
 
     protected $fillable = [
-
-         'role_id',
-         'name',
-         'email',
-         'password',
-        
+        'role_id',
+        'name',
+        'email',
+        'password',
     ];
 
     protected $hidden = [
         'password',
-        'remember_token'
+        'remember_token',
     ];
-
 
     protected function casts(): array
     {
         return [
-
-        'email_verified_at' => 'datetime',
-        'password' => 'hashed',
-
+            'email_verified_at' => 'datetime',
+            'password' => 'hashed',
         ];
     }
 
-
-     public function role(): BelongsTo
+    public function role(): BelongsTo
     {
         return $this->belongsTo(Role::class);
     }
@@ -54,9 +45,7 @@ class User extends Authenticatable implements JWTSubject
         return $this->role?->name;
     }
 
-    
-
-     public function getPermissions(): array
+    public function getPermissions(): array
     {
         return $this->role?->permissions() ?? [];
     }
@@ -76,16 +65,10 @@ class User extends Authenticatable implements JWTSubject
         return $this->getKey();
     }
 
-  
     public function getJWTCustomClaims(): array
     {
         return [
             'role' => $this->getRoleName(),
         ];
     }
-
-         
-
-
-   
 }

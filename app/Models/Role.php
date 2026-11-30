@@ -3,27 +3,27 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
-class Rol extends Model
+class Role extends Model
 {
-    
-    protected $table = 'roles'; 
+    use SoftDeletes;
+
+    protected $table = 'roles';
 
     protected $fillable = [
         'name',
+        'description',
     ];
 
-    
-    public function usuarios()
+    public function usuarios(): HasMany
     {
         return $this->hasMany(Usuario::class, 'role_id');
     }
 
-    public function permission(): array
+    public function permissions(): array
     {
-        return config('role'.$this->name, []);
-        return config('role'.$this->description, []);
-        return config('role'.$this->created_at, []);
-        return config('role'.$this->updated_at, []);
+        return config('roles.' . strtolower($this->name), []);
     }
-}   
+}
