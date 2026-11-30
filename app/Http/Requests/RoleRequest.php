@@ -14,9 +14,22 @@ class RoleRequest extends FormRequest
     public function rules(): array
     {
         $isUpdate = $this->isMethod('PUT') || $this->isMethod('PATCH');
+        
+      
+        $roleId = $this->route('role') ?? $this->route('id');
 
         return [
-            'name' => $isUpdate ? 'sometimes|string|max:255' : 'required|string|max:255',
+            'name' => [
+                $isUpdate ? 'sometimes' : 'required',
+                'string',
+                'max:255',
+                
+                $isUpdate ? 'unique:roles,name,' . $roleId : 'unique:roles,name'
+            ],
+            'description' => [
+                $isUpdate ? 'sometimes' : 'required',
+                'string',
+            ],
         ];
     }
 
@@ -24,7 +37,13 @@ class RoleRequest extends FormRequest
     {
         return [
             'name.required' => 'El nombre del rol es obligatorio.',
-            'name.string'   => 'El nombre debe ser una cadena de texto.',
+            'name.string' => 'El nombre debe ser una cadena de texto.',
+            'name.max' => 'El nombre no puede superar los 255 caracteres.',
+            
+            'name.unique' => 'El nombre del rol ya está creado. Por favor, determine otro rol.',
+            
+            'description.required' => 'La descripción del rol es obligatoria.',
+            'description.string' => 'La descripción debe ser texto.',
         ];
     }
 }
