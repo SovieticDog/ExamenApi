@@ -1,0 +1,9 @@
+<?php
+
+namespace App\Interfaces;
+interface UsuarioInterface extends BaseInterface
+
+{
+    public function findByName(string $name);
+    public function findByEmail(string $email);
+}
