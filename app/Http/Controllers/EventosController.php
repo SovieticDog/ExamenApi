@@ -2,13 +2,28 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
 use App\Http\Requests\EventosRequest;
 use App\Services\EventosService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
 
-class EventosController extends Controller
+class EventosController extends Controller implements HasMiddleware
 {
+    use AuthorizesWithPermissions;
+
+    public static function permissions(): array
+    {
+        return [
+            'index' => 'eventos.view',
+            'show' => 'eventos.view',
+            'store' => 'eventos.create',
+            'update' => 'eventos.update',
+            'destroy' => 'eventos.delete',
+        ];
+    }
+
     public function __construct(
         private EventosService $service
     ) {}
@@ -32,7 +47,12 @@ class EventosController extends Controller
     public function show(int $id): JsonResponse
     {
         $evento = $this->service->getById($id);
-        abort_if($evento === null, 404);
+
+        if (!$evento) {
+            return response()->json([
+                'message' => 'No hay ningún evento con ese id.',
+            ], 404);
+        }
 
         return response()->json([
             'message' => 'Evento obtenido correctamente.',
@@ -43,7 +63,12 @@ class EventosController extends Controller
     public function update(EventosRequest $request, int $id): JsonResponse
     {
         $evento = $this->service->update($id, $request->validated());
-        abort_if($evento === null, 404);
+
+        if (!$evento) {
+            return response()->json([
+                'message' => 'No hay ningún evento con ese id.',
+            ], 404);
+        }
 
         return response()->json([
             'message' => 'Evento actualizado correctamente.',
@@ -54,7 +79,12 @@ class EventosController extends Controller
     public function destroy(int $id): JsonResponse
     {
         $eliminado = $this->service->delete($id);
-        abort_if($eliminado === null, 404);
+
+        if (!$eliminado) {
+            return response()->json([
+                'message' => 'No hay ningún evento con ese id.',
+            ], 404);
+        }
 
         return response()->json([
             'message' => 'Evento eliminado correctamente.',
@@ -120,7 +150,12 @@ class EventosController extends Controller
     public function findByEstado(string $estado): JsonResponse
     {
         $valor = filter_var($estado, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
-        abort_if($valor === null, 422, 'El estado debe ser verdadero o falso.');
+
+        if ($valor === null) {
+            return response()->json([
+                'message' => 'El estado debe ser verdadero o falso.',
+            ], 422);
+        }
 
         return response()->json([
             'message' => 'Eventos encontrados por estado.',
