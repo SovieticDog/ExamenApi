@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+<<<<<<< HEAD
 use App\Interfaces\RoleInterface;
 use App\Interfaces\EventosInterface;
 use App\Interfaces\UsuarioInterface;
@@ -21,5 +22,23 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+=======
+use App\Interfaces\EventosInterface;
+use APP\Interfaces\EventosRepository;
+
+class AppServiceProvider extends ServiceProvider
+{
+
+    public function register(): void
+    {
+        $this->app->bind(EventosInterface::class, EventosRepository::class);
+    }
+
+ 
+    public function boot(): void
+    {
+        
+>>>>>>> f727d9cc8915d59a3d280b05749a0f12ecefe0ea
     }
 }
+

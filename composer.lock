@@ -1340,6 +1340,73 @@
                 "source": "https://github.com/laravel/prompts/tree/v0.3.28"
             },
             "time": "2026-11-23T14:41:10+00:00"
+<<<<<<< HEAD
+=======
+        },
+        {
+            "name": "laravel/sanctum",
+            "version": "v4.5.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/laravel/sanctum.git",
+                "reference": "a8f7ef1bd5f8b78159effa1ffae851b0dc72cd8b"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/laravel/sanctum/zipball/a8f7ef1bd5f8b78159effa1ffae851b0dc72cd8b",
+                "reference": "a8f7ef1bd5f8b78159effa1ffae851b0dc72cd8b",
+                "shasum": ""
+            },
+            "require": {
+                "ext-json": "*",
+                "illuminate/console": "^12.0|^13.0",
+                "illuminate/contracts": "^12.0|^13.0",
+                "illuminate/database": "^12.0|^13.0",
+                "illuminate/support": "^12.0|^13.0",
+                "php": "^8.2",
+                "symfony/console": "^7.0|^8.0"
+            },
+            "require-dev": {
+                "jasonmccreary/double": "^1.0",
+                "mockery/mockery": "^1.6",
+                "orchestra/testbench": "^10.8|^11.0",
+                "phpstan/phpstan": "^1.10"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Laravel\\Sanctum\\SanctumServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Laravel\\Sanctum\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Taylor Otwell",
+                    "email": "taylor@laravel.com"
+                }
+            ],
+            "description": "Laravel Sanctum provides a featherweight authentication system for SPAs and simple APIs.",
+            "keywords": [
+                "auth",
+                "laravel",
+                "sanctum"
+            ],
+            "support": {
+                "issues": "https://github.com/laravel/sanctum/issues",
+                "source": "https://github.com/laravel/sanctum"
+            },
+            "time": "2026-11-11T14:11:40+00:00"
+>>>>>>> f727d9cc8915d59a3d280b05749a0f12ecefe0ea
         },
         {
             "name": "laravel/sanctum",
@@ -1710,7 +1777,11 @@
                     "type": "tidelift"
                 }
             ],
+<<<<<<< HEAD
             "time": "2026-12-01T12:13:14+00:00"
+=======
+            "time": "2026-11-26T14:08:53+00:00"
+>>>>>>> f727d9cc8915d59a3d280b05749a0f12ecefe0ea
         },
         {
             "name": "league/config",
@@ -2079,7 +2150,11 @@
                     "type": "github"
                 }
             ],
+<<<<<<< HEAD
             "time": "2026-11-28T14:19:41+00:00"
+=======
+            "time": "2026-11-04T12:45:07+00:00"
+>>>>>>> f727d9cc8915d59a3d280b05749a0f12ecefe0ea
         },
         {
             "name": "league/uri-interfaces",
@@ -2163,7 +2238,11 @@
                     "type": "github"
                 }
             ],
+<<<<<<< HEAD
             "time": "2026-11-28T14:18:10+00:00"
+=======
+            "time": "2026-11-04T12:45:07+00:00"
+>>>>>>> f727d9cc8915d59a3d280b05749a0f12ecefe0ea
         },
         {
             "name": "monolog/monolog",
@@ -2269,6 +2348,7 @@
                 }
             ],
             "time": "2026-11-16T10:43:05+00:00"
+<<<<<<< HEAD
         },
         {
             "name": "namshi/jose",
@@ -2336,6 +2416,8 @@
                 "source": "https://github.com/namshi/jose/tree/master"
             },
             "time": "2016-12-05T07:27:31+00:00"
+=======
+>>>>>>> f727d9cc8915d59a3d280b05749a0f12ecefe0ea
         },
         {
             "name": "nesbot/carbon",
@@ -2656,7 +2738,11 @@
                 "issues": "https://github.com/nikic/PHP-Parser/issues",
                 "source": "https://github.com/nikic/PHP-Parser/tree/v5.10.0"
             },
+<<<<<<< HEAD
             "time": "2026-11-28T17:47:43+00:00"
+=======
+            "time": "2026-09-13T18:51:52+00:00"
+>>>>>>> f727d9cc8915d59a3d280b05749a0f12ecefe0ea
         },
         {
             "name": "nunomaduro/termwind",
@@ -2744,6 +2830,7 @@
                 }
             ],
             "time": "2026-11-07T03:57:16+00:00"
+<<<<<<< HEAD
         },
         {
             "name": "php-open-source-saver/jwt-auth",
@@ -2837,6 +2924,8 @@
                 "source": "https://github.com/PHP-Open-Source-Saver/jwt-auth"
             },
             "time": "2026-11-05T10:02:11+00:00"
+=======
+>>>>>>> f727d9cc8915d59a3d280b05749a0f12ecefe0ea
         },
         {
             "name": "phpoption/phpoption",
@@ -4230,7 +4319,11 @@
                     "type": "tidelift"
                 }
             ],
+<<<<<<< HEAD
             "time": "2026-11-27T13:38:24+00:00"
+=======
+            "time": "2026-11-24T15:02:12+00:00"
+>>>>>>> f727d9cc8915d59a3d280b05749a0f12ecefe0ea
         },
         {
             "name": "symfony/http-foundation",
@@ -4312,7 +4405,11 @@
                     "type": "tidelift"
                 }
             ],
+<<<<<<< HEAD
             "time": "2026-11-27T13:27:53+00:00"
+=======
+            "time": "2026-11-24T18:01:43+00:00"
+>>>>>>> f727d9cc8915d59a3d280b05749a0f12ecefe0ea
         },
         {
             "name": "symfony/http-kernel",
@@ -4431,7 +4528,11 @@
                     "type": "tidelift"
                 }
             ],
+<<<<<<< HEAD
             "time": "2026-11-27T14:40:20+00:00"
+=======
+            "time": "2026-11-25T09:22:14+00:00"
+>>>>>>> f727d9cc8915d59a3d280b05749a0f12ecefe0ea
         },
         {
             "name": "symfony/mailer",
@@ -5027,6 +5128,7 @@
                 }
             ],
             "time": "2026-10-28T09:35:49+00:00"
+<<<<<<< HEAD
         },
         {
             "name": "symfony/polyfill-php56",
@@ -5095,6 +5197,8 @@
                 }
             ],
             "time": "2020-10-23T14:02:19+00:00"
+=======
+>>>>>>> f727d9cc8915d59a3d280b05749a0f12ecefe0ea
         },
         {
             "name": "symfony/polyfill-php80",
@@ -5912,7 +6016,11 @@
                     "type": "tidelift"
                 }
             ],
+<<<<<<< HEAD
             "time": "2026-11-25T18:09:18+00:00"
+=======
+            "time": "2026-11-24T15:24:17+00:00"
+>>>>>>> f727d9cc8915d59a3d280b05749a0f12ecefe0ea
         },
         {
             "name": "symfony/translation",
@@ -8787,7 +8895,11 @@
                     "type": "tidelift"
                 }
             ],
+<<<<<<< HEAD
             "time": "2026-11-27T13:07:44+00:00"
+=======
+            "time": "2026-11-16T12:32:16+00:00"
+>>>>>>> f727d9cc8915d59a3d280b05749a0f12ecefe0ea
         },
         {
             "name": "theseer/tokenizer",
