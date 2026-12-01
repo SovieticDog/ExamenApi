@@ -11,7 +11,7 @@ services:
     volumes:
       - mysql_data_api:/var/lib/mysql
   phpmyadmin:
-    image: phpmyadmin:latest
+    image: phpmyadmin
     container_name: phpmyadmin_container
     environment:
       - PMA_HOST=db 

@@ -2,12 +2,27 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\AuthorizesWithPermissions;
 use App\Http\Requests\UsuarioRequest;
 use App\Services\UsuarioService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Routing\Controllers\HasMiddleware;
 
-class UsuarioController extends Controller
+class UsuarioController extends Controller implements HasMiddleware
 {
+    use AuthorizesWithPermissions;
+
+    public static function permissions(): array
+    {
+        return [
+            'index' => 'usuarios.view',
+            'show' => 'usuarios.view',
+            'store' => 'usuarios.create',
+            'update' => 'usuarios.update',
+            'destroy' => 'usuarios.delete',
+        ];
+    }
+
     public function __construct(
         private UsuarioService $service
     ) {}
@@ -33,7 +48,12 @@ class UsuarioController extends Controller
     public function show(int $id): JsonResponse
     {
         $usuario = $this->service->getById($id);
-        abort_if($usuario === null, 404);
+
+        if (!$usuario) {
+            return response()->json([
+                'message' => 'No hay ningún usuario con ese id.',
+            ], 404);
+        }
 
         return response()->json([
             'message' => 'Usuario obtenido correctamente.',
@@ -44,7 +64,12 @@ class UsuarioController extends Controller
     public function update(UsuarioRequest $request, int $id): JsonResponse
     {
         $usuario = $this->service->update($id, $request->validated());
-        abort_if($usuario === null, 404);
+
+        if (!$usuario) {
+            return response()->json([
+                'message' => 'No hay ningún usuario con ese id.',
+            ], 404);
+        }
 
         return response()->json([
             'message' => 'Usuario actualizado correctamente.',
@@ -55,7 +80,12 @@ class UsuarioController extends Controller
     public function destroy(int $id): JsonResponse
     {
         $eliminado = $this->service->delete($id);
-        abort_if($eliminado === null, 404);
+
+        if (!$eliminado) {
+            return response()->json([
+                'message' => 'No hay ningún usuario con ese id.',
+            ], 404);
+        }
 
         return response()->json([
             'message' => 'Usuario eliminado correctamente.',

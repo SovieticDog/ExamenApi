@@ -14,7 +14,7 @@ class RoleRepository implements RoleInterface
 
     public function getById(int $id)
     {
-        return Role::findOrFail($id);
+        return Role::find($id);
     }
 
     public function create(array $data)
@@ -24,7 +24,12 @@ class RoleRepository implements RoleInterface
 
     public function update(int $id, array $data)
     {
-        $role = Role::findOrFail($id);
+        $role = Role::find($id);
+
+        if (!$role) {
+            return null;
+        }
+
         $role->update($data);
         return $role;
     }

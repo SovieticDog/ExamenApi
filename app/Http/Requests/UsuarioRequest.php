@@ -18,6 +18,11 @@ class UsuarioRequest extends FormRequest
         $usuarioId = $this->route('usuario') ?? $this->route('id');
 
         return [
+            'role_id' => [
+                'nullable',
+                'integer',
+                Rule::exists('roles', 'id'),
+            ],
             'name' => [
                 $isUpdate ? 'sometimes' : 'required',
                 'string',
@@ -40,6 +45,8 @@ class UsuarioRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'role_id.integer' => 'El rol debe ser un identificador numérico válido.',
+            'role_id.exists' => 'El rol seleccionado no existe.',
             'name.required' => 'El nombre es obligatorio.',
             'name.string' => 'El nombre debe ser texto.',
             'name.max' => 'El nombre no puede exceder los 255 caracteres.',
